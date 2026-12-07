@@ -1,7 +1,12 @@
 # 忽略以下目录中的所有子目录及文件
 /out/*
 /.idea/*
+/target/*
+/.vscode/*
+/bin/*
+/doc/*
 
 # 忽略以下文件
 *.iml
+*.class
 .DS_Store
