@@ -8,13 +8,16 @@
  * <p>包内各类的职责划分如下：</p>
  * <ul>
  *   <li>{@link cn.edu.whut.sept.zuul.Main}：程序入口，只负责启动游戏；</li>
- *   <li>{@link cn.edu.whut.sept.zuul.Game}：游戏主类，负责构建地图、驱动主循环并执行命令；</li>
+ *   <li>{@link cn.edu.whut.sept.zuul.Game}：游戏主类，负责构建地图并驱动主循环；</li>
  *   <li>{@link cn.edu.whut.sept.zuul.Parser}：把用户输入的一行文本解析为命令对象；</li>
- *   <li>{@link cn.edu.whut.sept.zuul.CommandWords}：维护游戏中全部有效命令词；</li>
- *   <li>{@link cn.edu.whut.sept.zuul.Command}：表示一条已被解析的用户命令（值对象）；</li>
+ *   <li>{@link cn.edu.whut.sept.zuul.CommandFactory}：把命令词映射到具体的命令对象；</li>
+ *   <li>{@link cn.edu.whut.sept.zuul.Command}：命令抽象基类，其子类
+ *       （{@link cn.edu.whut.sept.zuul.GoCommand}、{@link cn.edu.whut.sept.zuul.HelpCommand}、
+ *       {@link cn.edu.whut.sept.zuul.QuitCommand}、{@link cn.edu.whut.sept.zuul.UnknownCommand}）
+ *       各自实现一条命令的行为；</li>
  *   <li>{@link cn.edu.whut.sept.zuul.Room}：表示迷宫中的一个房间及其出口。</li>
  * </ul>
  *
- * @version 1.0
+ * @version 2.0
  */
 package cn.edu.whut.sept.zuul;
