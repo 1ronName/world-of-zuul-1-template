@@ -33,6 +33,7 @@ public final class CommandFactory
         REGISTRY.put("look", LookCommand::new);
         REGISTRY.put("take", TakeCommand::new);
         REGISTRY.put("drop", DropCommand::new);
+        REGISTRY.put("items", ItemsCommand::new);
         REGISTRY.put("help", HelpCommand::new);
         REGISTRY.put("quit", QuitCommand::new);
     }
