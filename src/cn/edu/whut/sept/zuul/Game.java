@@ -12,18 +12,25 @@
  * {@link Command} 对象自行完成行为，本类只负责构建地图、驱动主循环，
  * 并暴露当前房间的读写接口供各命令调用。</p>
  *
+ * <p>自 2.2 起，“玩家当前所在的房间”已迁入 {@link Player}：本类的
+ * {@link #getCurrentRoom()}/{@link #setCurrentRoom(Room)} 改为委托给玩家对象，
+ * 各命令的调用方式保持不变。</p>
+ *
  * @author  Michael Kölling and David J. Barnes
- * @version 2.0
+ * @version 2.2
  */
 package cn.edu.whut.sept.zuul;
 
 public class Game
 {
+    /** 玩家初始可携带物件的总重量上限。 */
+    private static final int DEFAULT_MAX_WEIGHT = 5;
+
     /** 命令解析器，负责把用户输入转换为命令对象。 */
     private Parser parser;
 
-    /** 玩家当前所在的房间。 */
-    private Room currentRoom;
+    /** 玩家角色，保存玩家姓名、当前所在房间与随身物品。 */
+    private Player player;
 
     /**
      * 创建游戏并初始化内部数据和解析器.
@@ -68,7 +75,7 @@ public class Game
         lab.addItem(new Item("laptop", "a lab laptop", 3));
         office.addItem(new Item("stapler", "a red stapler", 1));
 
-        currentRoom = outside;  // start game outside
+        player = new Player("Player", outside, DEFAULT_MAX_WEIGHT);  // start game outside
     }
 
     /**
@@ -102,26 +109,41 @@ public class Game
         System.out.println("World of Zuul is a new, incredibly boring adventure game.");
         System.out.println("Type 'help' if you need help.");
         System.out.println();
-        System.out.println(currentRoom.getLongDescription());
+        System.out.println(player.getCurrentRoom().getLongDescription());
+    }
+
+    /**
+     * 获取玩家角色。
+     *
+     * @return 当前玩家，永不为 {@code null}
+     */
+    public Player getPlayer()
+    {
+        return player;
     }
 
     /**
      * 获取玩家当前所在的房间。
      *
+     * <p>本方法委托给 {@link Player#getCurrentRoom()}，保留该接口是为了让
+     * {@link GoCommand}、{@link LookCommand} 等命令无需随重构而改动。</p>
+     *
      * @return 当前房间，永不为 {@code null}
      */
     public Room getCurrentRoom()
     {
-        return currentRoom;
+        return player.getCurrentRoom();
     }
 
     /**
      * 将玩家移动到指定房间。
      *
+     * <p>本方法委托给 {@link Player#setCurrentRoom(Room)}。</p>
+     *
      * @param room 目标房间；调用方应保证其不为 {@code null}
      */
     public void setCurrentRoom(Room room)
     {
-        this.currentRoom = room;
+        player.setCurrentRoom(room);
     }
 }
