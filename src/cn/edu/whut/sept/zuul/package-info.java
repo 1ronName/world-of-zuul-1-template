@@ -12,12 +12,14 @@
  *   <li>{@link cn.edu.whut.sept.zuul.Parser}：把用户输入的一行文本解析为命令对象；</li>
  *   <li>{@link cn.edu.whut.sept.zuul.CommandFactory}：把命令词映射到具体的命令对象；</li>
  *   <li>{@link cn.edu.whut.sept.zuul.Command}：命令抽象基类，其子类
- *       （{@link cn.edu.whut.sept.zuul.GoCommand}、{@link cn.edu.whut.sept.zuul.HelpCommand}、
- *       {@link cn.edu.whut.sept.zuul.QuitCommand}、{@link cn.edu.whut.sept.zuul.UnknownCommand}）
+ *       （{@link cn.edu.whut.sept.zuul.GoCommand}、{@link cn.edu.whut.sept.zuul.LookCommand}、
+ *       {@link cn.edu.whut.sept.zuul.HelpCommand}、{@link cn.edu.whut.sept.zuul.QuitCommand}、
+ *       {@link cn.edu.whut.sept.zuul.UnknownCommand}）
  *       各自实现一条命令的行为；</li>
- *   <li>{@link cn.edu.whut.sept.zuul.Room}：表示迷宫中的一个房间及其出口。</li>
+ *   <li>{@link cn.edu.whut.sept.zuul.Room}：表示迷宫中的一个房间，包含出口与地面上的物件；</li>
+ *   <li>{@link cn.edu.whut.sept.zuul.Item}：表示一个可放置在房间中或由玩家携带的物件。</li>
  * </ul>
  *
- * @version 2.0
+ * @version 2.1
  */
 package cn.edu.whut.sept.zuul;

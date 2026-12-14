@@ -30,6 +30,7 @@ public final class CommandFactory
 
     static {
         REGISTRY.put("go", GoCommand::new);
+        REGISTRY.put("look", LookCommand::new);
         REGISTRY.put("help", HelpCommand::new);
         REGISTRY.put("quit", QuitCommand::new);
     }
