@@ -1,19 +1,25 @@
 package cn.edu.whut.sept.zuul;
 
-import java.util.Set;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
+import java.util.List;
+import java.util.Set;
 
 /**
  * 游戏中的一个房间。
  *
- * <p>每个房间包含一段描述文本，以及若干以方向名为键的出口。出口保存在
- * {@link HashMap} 中，因此方向名并不限于“东、南、西、北”，可以方便地
+ * <p>每个房间包含一段描述文本、若干以方向名为键的出口，以及地面上放置的物件。
+ * 出口保存在 {@link HashMap} 中，因此方向名并不限于“东、南、西、北”，可以方便地
  * 扩展新的移动方向（例如上楼、下楼）。</p>
  *
  * <p>房间之间通过 {@link #setExit(String, Room)} 建立单向连接；若要允许
  * 双向通行，需要由 {@link Game} 在两个房间上分别设置出口。</p>
  *
- * @version 1.0
+ * <p>物件以列表形式保存并保留放入顺序，同一房间中可以存在多个同名物件，
+ * 按名称查找时返回最先放入的那一个。</p>
+ *
+ * @version 2.1
  */
 public class Room
 {
@@ -22,6 +28,9 @@ public class Room
 
     /** 方向名到相邻房间的映射；方向名区分大小写。 */
     private HashMap<String, Room> exits;
+
+    /** 放置在房间地面上的物件列表，按放入顺序排列。 */
+    private List<Item> items;
 
     /**
      * 创建一个房间。
@@ -32,6 +41,7 @@ public class Room
     {
         this.description = description;
         exits = new HashMap<>();
+        items = new ArrayList<>();
     }
 
     /**
@@ -95,5 +105,85 @@ public class Room
     public Room getExit(String direction)
     {
         return exits.get(direction);
+    }
+
+    /**
+     * 向房间地面放置一个物件。
+     *
+     * @param item 要放置的物件
+     */
+    public void addItem(Item item)
+    {
+        items.add(item);
+    }
+
+    /**
+     * 按名称查找房间中的物件。
+     *
+     * <p>房间中存在多个同名物件时，返回最先放入的那一个。</p>
+     *
+     * @param name 物件名称
+     * @return 找到的物件；房间中没有该名称的物件时返回 {@code null}
+     */
+    public Item findItem(String name)
+    {
+        for (Item item : items) {
+            if (item.getName().equals(name)) {
+                return item;
+            }
+        }
+        return null;
+    }
+
+    /**
+     * 从房间地面移除指定物件。
+     *
+     * @param item 要移除的物件
+     * @return 房间中确实存在该物件并成功移除时返回 {@code true}
+     */
+    public boolean removeItem(Item item)
+    {
+        return items.remove(item);
+    }
+
+    /**
+     * 获取房间中全部物件的只读列表。
+     *
+     * @return 按放入顺序排列的物件列表，外部无法通过它修改房间内容
+     */
+    public List<Item> getItems()
+    {
+        return Collections.unmodifiableList(items);
+    }
+
+    /**
+     * 计算房间中全部物件的总重量。
+     *
+     * @return 所有物件重量之和；房间为空时返回 0
+     */
+    public int getTotalItemWeight()
+    {
+        int total = 0;
+        for (Item item : items) {
+            total += item.getWeight();
+        }
+        return total;
+    }
+
+    /**
+     * 生成房间内物件的展示文本。
+     *
+     * @return 有物件时形如 “Items: apple(1) sword(5)”；没有物件时为 “There are no items here.”
+     */
+    public String getItemsString()
+    {
+        if (items.isEmpty()) {
+            return "There are no items here.";
+        }
+        StringBuilder builder = new StringBuilder("Items:");
+        for (Item item : items) {
+            builder.append(' ').append(item);
+        }
+        return builder.toString();
     }
 }
