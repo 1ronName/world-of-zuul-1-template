@@ -14,7 +14,8 @@
  *   <li>{@link cn.edu.whut.sept.zuul.Command}：命令抽象基类，其子类
  *       （{@link cn.edu.whut.sept.zuul.GoCommand}、{@link cn.edu.whut.sept.zuul.LookCommand}、
  *       {@link cn.edu.whut.sept.zuul.TakeCommand}、{@link cn.edu.whut.sept.zuul.DropCommand}、
- *       {@link cn.edu.whut.sept.zuul.ItemsCommand}、{@link cn.edu.whut.sept.zuul.HelpCommand}、
+ *       {@link cn.edu.whut.sept.zuul.ItemsCommand}、{@link cn.edu.whut.sept.zuul.BackCommand}、
+ *       {@link cn.edu.whut.sept.zuul.HelpCommand}、
  *       {@link cn.edu.whut.sept.zuul.QuitCommand}、{@link cn.edu.whut.sept.zuul.UnknownCommand}）
  *       各自实现一条命令的行为；</li>
  *   <li>{@link cn.edu.whut.sept.zuul.Room}：表示迷宫中的一个房间，包含出口与地面上的物件；</li>
