@@ -16,10 +16,17 @@
  * {@link #getCurrentRoom()}/{@link #setCurrentRoom(Room)} 改为委托给玩家对象，
  * 各命令的调用方式保持不变。</p>
  *
+ * <p>自 2.3 起，本类维护一条房间访问历史栈：每次经 {@link #setCurrentRoom(Room)}
+ * 进入新房间时，把原来的房间压栈；{@link #goBack()} 逐层出栈，
+ * 使玩家可以沿走过的路径逐间退回起点（见 {@link BackCommand}）。</p>
+ *
  * @author  Michael Kölling and David J. Barnes
- * @version 2.2
+ * @version 2.3
  */
 package cn.edu.whut.sept.zuul;
+
+import java.util.ArrayDeque;
+import java.util.Deque;
 
 public class Game
 {
@@ -31,6 +38,9 @@ public class Game
 
     /** 玩家角色，保存玩家姓名、当前所在房间与随身物品。 */
     private Player player;
+
+    /** 房间访问历史栈：栈顶是玩家上一个所在的房间。 */
+    private final Deque<Room> roomHistory = new ArrayDeque<>();
 
     /**
      * 创建游戏并初始化内部数据和解析器.
@@ -136,14 +146,34 @@ public class Game
     }
 
     /**
-     * 将玩家移动到指定房间。
+     * 将玩家移动到指定房间，并把移动前所在的房间压入历史栈。
      *
-     * <p>本方法委托给 {@link Player#setCurrentRoom(Room)}。</p>
+     * <p>本方法委托给 {@link Player#setCurrentRoom(Room)}。正常的移动都经由本方法
+     * 进入新房间，因此历史栈能完整记录玩家的行动路径，供 {@link BackCommand}
+     * 逐层回退。</p>
      *
      * @param room 目标房间；调用方应保证其不为 {@code null}
      */
     public void setCurrentRoom(Room room)
     {
+        roomHistory.push(player.getCurrentRoom());
         player.setCurrentRoom(room);
+    }
+
+    /**
+     * 回退到上一个房间。
+     *
+     * <p>成功时把玩家移回历史栈顶的房间并将其出栈；若历史栈为空（玩家已回到起点），
+     * 则不做任何移动。</p>
+     *
+     * @return 成功回退返回 {@code true}；已在起点、无处可退时返回 {@code false}
+     */
+    public boolean goBack()
+    {
+        if (roomHistory.isEmpty()) {
+            return false;
+        }
+        player.setCurrentRoom(roomHistory.pop());
+        return true;
     }
 }
