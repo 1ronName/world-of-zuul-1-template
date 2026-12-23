@@ -1,0 +1,106 @@
+classDiagram
+    class Main {
+        +main(args) void
+    }
+    class Game {
+        -Parser parser
+        -Player player
+        -Deque~Room~ roomHistory
+        +Game()
+        +play() void
+        -createRooms() void
+        -printWelcome() void
+        +getPlayer() Player
+        +getCurrentRoom() Room
+        +setCurrentRoom(Room) void
+        +goBack() boolean
+    }
+    class Player {
+        -String name
+        -Room currentRoom
+        -List~Item~ inventory
+        -int maxWeight
+        +getName() String
+        +getCurrentRoom() Room
+        +setCurrentRoom(Room) void
+        +getMaxWeight() int
+        +getInventory() List~Item~
+        +getTotalWeight() int
+        +getRemainingCapacity() int
+        +canCarry(Item) boolean
+        +addItem(Item) void
+        +findItem(String) Item
+        +removeItem(Item) boolean
+        +removeAllItems() List~Item~
+    }
+    class Room {
+        -String description
+        -HashMap~String, Room~ exits
+        -List~Item~ items
+        +setExit(String, Room) void
+        +getExit(String) Room
+        +getShortDescription() String
+        +getLongDescription() String
+        +addItem(Item) void
+        +findItem(String) Item
+        +removeItem(Item) boolean
+        +getItems() List~Item~
+        +getTotalItemWeight() int
+        +getItemsString() String
+    }
+    class Item {
+        -String name
+        -String description
+        -int weight
+        +getName() String
+        +getDescription() String
+        +getWeight() int
+        +toString() String
+    }
+    class Parser {
+        -Scanner reader
+        +getCommand() Command
+    }
+    class CommandFactory {
+        -Map~String, Function~ REGISTRY
+        +create(String, String) Command
+        +isCommand(String) boolean
+        +allCommandWords() Set~String~
+    }
+    class Command {
+        <<abstract>>
+        #String secondWord
+        +getSecondWord() String
+        +hasSecondWord() boolean
+        +execute(Game) boolean
+    }
+    class GoCommand
+    class LookCommand
+    class TakeCommand
+    class DropCommand
+    class ItemsCommand
+    class BackCommand
+    class HelpCommand
+    class QuitCommand
+    class UnknownCommand
+
+    Main ..> Game : 创建并启动
+    Game --> Parser : 持有
+    Game --> Player : 持有
+    Game ..> Command : 调用 execute
+    Parser ..> CommandFactory : 创建命令
+    CommandFactory ..> Command : 创建
+    Command <|-- GoCommand
+    Command <|-- LookCommand
+    Command <|-- TakeCommand
+    Command <|-- DropCommand
+    Command <|-- ItemsCommand
+    Command <|-- BackCommand
+    Command <|-- HelpCommand
+    Command <|-- QuitCommand
+    Command <|-- UnknownCommand
+    Command ..> Game : execute 的参数
+    Player --> Room : currentRoom
+    Player o-- Item : inventory
+    Room o-- Item : items
+    Room --> Room : exits 指向相邻房间

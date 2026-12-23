@@ -1,0 +1,56 @@
+classDiagram
+    class Main {
+        +main(args) void
+    }
+    class Game {
+        -Parser parser
+        -Room currentRoom
+        +Game()
+        +play() void
+        -createRooms() void
+        -printWelcome() void
+        -processCommand(Command) boolean
+        -printHelp() void
+        -goRoom(Command) void
+        -quit(Command) boolean
+    }
+    class Parser {
+        -CommandWords commands
+        -Scanner reader
+        +Parser()
+        +getCommand() Command
+        +showCommands() void
+    }
+    class CommandWords {
+        -String[] validCommands
+        +CommandWords()
+        +isCommand(String) boolean
+        +showAll() void
+    }
+    class Command {
+        -String commandWord
+        -String secondWord
+        +Command(String, String)
+        +getCommandWord() String
+        +getSecondWord() String
+        +isUnknown() boolean
+        +hasSecondWord() boolean
+    }
+    class Room {
+        -String description
+        -HashMap~String, Room~ exits
+        +Room(String)
+        +setExit(String, Room) void
+        +getShortDescription() String
+        +getLongDescription() String
+        -getExitString() String
+        +getExit(String) Room
+    }
+
+    Main ..> Game : 创建并启动
+    Game --> Parser : 持有
+    Game --> Room : currentRoom
+    Game ..> Command : 读取命令词
+    Parser --> CommandWords : 持有
+    Parser ..> Command : 创建
+    Room --> Room : exits 指向相邻房间
